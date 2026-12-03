@@ -25,7 +25,7 @@ export async function placeOrder(payload) {
     return {
       ok: true,
       number: saved.number,
-      totalNgn: saved.totals.totalNgn,
+      totalKes: saved.totals.totalKes,
     };
   } catch (error) {
     console.error('placeOrder failed', error);

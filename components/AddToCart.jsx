@@ -124,9 +124,9 @@ export default function AddToCart({ product }) {
       ) : null}
 
       <ul className="assurance">
-        <li>Bank transfer checkout — no card needed</li>
+        <li>M-Pesa checkout — no card needed</li>
         <li>Delivered in 10–18 working days, nationwide</li>
-        <li>Free pickup in Lekki, or free Lagos delivery over ₦75,000</li>
+        <li>Free pickup in Nyali, or free Mombasa delivery over KSh 6,000</li>
         <li>7-day size exchange on unworn items</li>
       </ul>
     </div>

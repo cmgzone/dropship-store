@@ -4,8 +4,8 @@ import PriceRow from '@/components/PriceRow';
 import ProductArt from '@/components/ProductArt';
 import ProductCard from '@/components/ProductCard';
 import { featuredProducts, getProduct, newArrivals, productUrl } from '@/lib/catalog';
-import { formatNgn } from '@/lib/format';
-import { FREE_SHIPPING_THRESHOLD_NGN } from '@/lib/pricing';
+import { formatKes } from '@/lib/format';
+import { FREE_SHIPPING_THRESHOLD_KES } from '@/lib/pricing';
 import { SITE } from '@/lib/site';
 
 const HERO_SLUG = 'oversized-heavyweight-hoodie';
@@ -19,7 +19,7 @@ export default function HomePage() {
     <>
       <section className="wrap hero">
         <div className="hero-copy">
-          <span className="eyebrow">Lagos · factory-direct apparel</span>
+          <span className="eyebrow">Mombasa · factory-direct apparel</span>
           <h1 className="hero-title">
             Heavyweight basics,
             <br />
@@ -44,8 +44,8 @@ export default function HomePage() {
               <dd className="proof-label">Door delivery</dd>
             </div>
             <div>
-              <dt className="proof-value">{formatNgn(FREE_SHIPPING_THRESHOLD_NGN)}+</dt>
-              <dd className="proof-label">Ships free in Lagos</dd>
+              <dt className="proof-value">{formatKes(FREE_SHIPPING_THRESHOLD_KES)}+</dt>
+              <dd className="proof-label">Ships free in Mombasa</dd>
             </div>
             <div>
               <dt className="proof-value">7 days</dt>
@@ -61,7 +61,7 @@ export default function HomePage() {
           <span className="hero-tag">Editor&apos;s pick</span>
           <div className="hero-price-card">
             <span className="label">{hero.name}</span>
-            <div className="value">{formatNgn(hero.priceNgn)}</div>
+            <div className="value">{formatKes(hero.priceKes)}</div>
             <PriceRow product={hero} />
           </div>
         </div>
@@ -70,8 +70,8 @@ export default function HomePage() {
       <div className="ticker">
         <div className="wrap ticker-inner">
           <span>Alibaba-direct sourcing</span>
-          <span>Naira pricing, no FX surprises</span>
-          <span>Bank transfer checkout</span>
+          <span>Shillings pricing, no FX surprises</span>
+          <span>M-Pesa checkout</span>
           <span>Nationwide delivery</span>
         </div>
       </div>
@@ -105,7 +105,7 @@ export default function HomePage() {
             <span className="step-num">Step 01</span>
             <h3>Pick your pieces</h3>
             <p>
-              Every item on the site is already in our Lagos studio sample rack. Choose your size and
+              Every item on the site is already in our Mombasa studio sample rack. Choose your size and
               colour — we reserve it for you.
             </p>
           </article>
@@ -121,7 +121,7 @@ export default function HomePage() {
             <span className="step-num">Step 03</span>
             <h3>We deliver</h3>
             <p>
-              10–18 working days to your door anywhere in Nigeria, or pick up free in Lekki. You get
+              10–18 working days to your door anywhere in Kenya, or pick up free in Nyali. You get
               a tracking update at each stage.
             </p>
           </article>
@@ -147,7 +147,7 @@ export default function HomePage() {
           <article className="band-item">
             <h3>Real humans</h3>
             <p>
-              WhatsApp us and a person in Lekki replies — not a bot. Wrong size? We exchange it
+              WhatsApp us and a person in Nyali replies — not a bot. Wrong size? We exchange it
               within 7 days of delivery.
             </p>
           </article>

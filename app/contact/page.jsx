@@ -34,7 +34,7 @@ export default function ContactPage() {
         <h2>What we can help with</h2>
         <ul>
           <li>Sizing advice — send your height and usual size and we will tell you what to pick.</li>
-          <li>Payment confirmation after a bank transfer.</li>
+          <li>Payment confirmation after a M-Pesa.</li>
           <li>Delivery updates and address changes.</li>
           <li>Exchanges and returns — see the <Link href="/returns">returns policy</Link> first.</li>
           <li>Bulk and corporate orders of 10 pieces or more.</li>

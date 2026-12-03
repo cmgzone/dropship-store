@@ -25,7 +25,7 @@ test('every product is sellable: price, variants, stock copy, supplier cost', ()
   for (const product of allProducts()) {
     assert.ok(product.name.length > 3, `${product.slug} needs a name`);
     assert.ok(product.description.length > 40, `${product.slug} needs a real description`);
-    assert.ok(product.priceNgn > 0, `${product.slug} needs a price`);
+    assert.ok(product.priceKes > 0, `${product.slug} needs a price`);
     assert.ok(product.sizes.length > 0, `${product.slug} needs sizes`);
     assert.ok(product.colors.length > 0, `${product.slug} needs colours`);
     assert.ok(product.features.length >= 3, `${product.slug} needs at least 3 feature bullets`);
@@ -68,7 +68,7 @@ test('shop filters narrow correctly', () => {
   assert.ok(sizeL.every((product) => product.sizes.includes('L')));
 
   const cheap = filterProducts({ maxPrice: 20000 });
-  assert.ok(cheap.every((product) => product.priceNgn <= 20000));
+  assert.ok(cheap.every((product) => product.priceKes <= 20000));
 
   const search = filterProducts({ search: 'linen' });
   assert.ok(search.length >= 2);
@@ -82,10 +82,10 @@ test('sorting is applied', () => {
   const descending = filterProducts({ sort: 'price-desc' });
 
   for (let i = 1; i < ascending.length; i += 1) {
-    assert.ok(ascending[i - 1].priceNgn <= ascending[i].priceNgn);
+    assert.ok(ascending[i - 1].priceKes <= ascending[i].priceKes);
   }
   for (let i = 1; i < descending.length; i += 1) {
-    assert.ok(descending[i - 1].priceNgn >= descending[i].priceNgn);
+    assert.ok(descending[i - 1].priceKes >= descending[i].priceKes);
   }
 });
 

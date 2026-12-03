@@ -2,7 +2,7 @@ import CartView from '@/components/CartView';
 
 export const metadata = {
   title: 'Your cart',
-  description: 'Review the pieces you have reserved before checking out with bank transfer.',
+  description: 'Review the pieces you have reserved before checking out with M-Pesa.',
   robots: { index: false, follow: true },
 };
 

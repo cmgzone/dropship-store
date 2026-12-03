@@ -7,10 +7,11 @@ import { useMemo, useState, useTransition } from 'react';
 import { placeOrder } from '@/app/checkout/actions';
 import { pricedLines } from '@/lib/cart';
 import { getProduct } from '@/lib/catalog';
-import { formatNgn } from '@/lib/format';
-import { NIGERIAN_STATES } from '@/lib/nigeria';
+import { formatKes } from '@/lib/format';
+import { KENYAN_COUNTIES } from '@/lib/kenya';
 import { basketTotals } from '@/lib/pricing';
 import { SITE } from '@/lib/site';
+import MpesaInstructions from './MpesaInstructions';
 
 import { useCart } from './CartProvider';
 
@@ -20,7 +21,7 @@ const EMPTY_FORM = {
   phone: '',
   address: '',
   city: '',
-  state: 'Lagos',
+  state: 'Mombasa',
   notes: '',
 };
 
@@ -72,8 +73,8 @@ export default function CheckoutForm() {
       delivery: {
         method,
         address: method === 'pickup' ? '' : form.address,
-        city: method === 'pickup' ? 'Lekki' : form.city,
-        state: method === 'pickup' ? 'Lagos' : form.state,
+        city: method === 'pickup' ? 'Nyali' : form.city,
+        state: method === 'pickup' ? 'Mombasa' : form.state,
         notes: form.notes,
       },
       items: priced.lines.map((line) => ({
@@ -180,7 +181,7 @@ export default function CheckoutForm() {
               onClick={() => setMethod('delivery')}
             >
               <strong>Nationwide delivery</strong>
-              <span>₦3,500 · free over ₦75,000 · {SITE.deliveryWindow}</span>
+              <span>KSh 300 · free over KSh 6,000 · {SITE.deliveryWindow}</span>
             </button>
             <button
               type="button"
@@ -233,7 +234,7 @@ export default function CheckoutForm() {
                   aria-invalid={errors.state ? 'true' : undefined}
                   aria-describedby={errors.state ? 'state-error' : undefined}
                 >
-                  {NIGERIAN_STATES.map((state) => (
+                  {KENYAN_COUNTIES.map((state) => (
                     <option key={state} value={state}>
                       {state}
                     </option>
@@ -268,19 +269,10 @@ export default function CheckoutForm() {
         <section className="form-section">
           <h2>Payment</h2>
           <p className="section-hint">
-            Bank transfer only. We do not take card details on this site — you transfer to the
-            account shown on the next screen and reply with your order number.
+            M-Pesa only. We never take card details. Place the order, then pay the amount shown
+            on the next screen and quote your order number.
           </p>
-          <div className="bank-box" style={{ marginTop: 14 }}>
-            <dl>
-              <dt>Account name</dt>
-              <dd>{SITE.bank.accountName}</dd>
-              <dt>Bank</dt>
-              <dd>{SITE.bank.bankName}</dd>
-              <dt>Account number</dt>
-              <dd className="mono">{SITE.bank.accountNumber}</dd>
-            </dl>
-          </div>
+          <MpesaInstructions reference="Your order number (shown after you place the order)" />
         </section>
       </div>
 
@@ -295,20 +287,20 @@ export default function CheckoutForm() {
                 {line.size} · {line.color}
               </span>
             </span>
-            <span>{formatNgn(line.lineTotalNgn)}</span>
+            <span>{formatKes(line.lineTotalKes)}</span>
           </div>
         ))}
         <div className="summary-row">
           <span>Subtotal</span>
-          <span>{formatNgn(totals.subtotalNgn)}</span>
+          <span>{formatKes(totals.subtotalKes)}</span>
         </div>
         <div className="summary-row">
           <span>{totals.shippingLabel}</span>
-          <span>{totals.shippingNgn === 0 ? 'Free' : formatNgn(totals.shippingNgn)}</span>
+          <span>{totals.shippingKes === 0 ? 'Free' : formatKes(totals.shippingKes)}</span>
         </div>
         <div className="summary-total">
           <span>Total</span>
-          <span>{formatNgn(totals.totalNgn)}</span>
+          <span>{formatKes(totals.totalKes)}</span>
         </div>
 
         {banner ? (

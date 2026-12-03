@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { getProduct } from '../lib/catalog.js';
-import { normalizePhone, isNigerianState } from '../lib/nigeria.js';
+import { normalizePhone, isKenyanCounty } from '../lib/kenya.js';
 import {
   STATUS_LABELS,
   ORDER_STATUSES,
@@ -24,31 +24,33 @@ import {
 const goodCustomer = {
   fullName: 'Adaeze Okafor',
   email: 'Adaeze@Example.com',
-  phone: '0803 123 4567',
+  phone: '0712 345 678',
 };
 
 const goodDelivery = {
   method: 'delivery',
-  address: '14 Admiralty Way, Lekki Phase 1',
-  city: 'Lekki',
-  state: 'Lagos',
+  address: 'Links Road, Nyali',
+  city: 'Mombasa',
+  state: 'Mombasa',
   notes: 'Call on arrival',
 };
 
-test('Nigerian phone numbers are normalised and validated', () => {
-  assert.equal(normalizePhone('08031234567'), '+2348031234567');
-  assert.equal(normalizePhone('8031234567'), '+2348031234567');
-  assert.equal(normalizePhone('+234 803 123 4567'), '+2348031234567');
-  assert.equal(normalizePhone('2348031234567'), '+2348031234567');
-  assert.equal(normalizePhone('0703123456'), null, 'too short');
-  assert.equal(normalizePhone('0123456789'), null, 'not a mobile prefix');
+test('Kenyan phone numbers are normalised and validated', () => {
+  assert.equal(normalizePhone('0712345678'), '+254712345678');
+  assert.equal(normalizePhone('712345678'), '+254712345678');
+  assert.equal(normalizePhone('+254 712 345 678'), '+254712345678');
+  assert.equal(normalizePhone('254712345678'), '+254712345678');
+  assert.equal(normalizePhone('0112345678'), '+254112345678');
+  assert.equal(normalizePhone('0703123456'), '+254703123456');
+  assert.equal(normalizePhone('070312345'), null, 'too short');
+  assert.equal(normalizePhone('0999123456'), null, 'not a mobile prefix');
   assert.equal(normalizePhone(''), null);
 });
 
-test('state list accepts Lagos and rejects unknown values', () => {
-  assert.equal(isNigerianState('Lagos'), true);
-  assert.equal(isNigerianState('FCT — Abuja'), true);
-  assert.equal(isNigerianState('London'), false);
+test('county list accepts Mombasa and rejects unknown values', () => {
+  assert.equal(isKenyanCounty('Mombasa'), true);
+  assert.equal(isKenyanCounty('Nairobi'), true);
+  assert.equal(isKenyanCounty('Lagos'), false);
 });
 
 test('customer validation reports each broken field', () => {
@@ -63,21 +65,21 @@ test('customer validation reports each broken field', () => {
   const good = validateCustomer(goodCustomer);
   assert.deepEqual(good.errors, {});
   assert.equal(good.customer.email, 'adaeze@example.com');
-  assert.equal(good.customer.phone, '+2348031234567');
+  assert.equal(good.customer.phone, '+254712345678');
 });
 
 test('items are priced from the catalogue, not from the client', () => {
   const { lines, errors } = validateItems(
     [
-      { slug: 'oversized-heavyweight-hoodie', size: 'M', color: 'Bone', qty: 1, unitPriceNgn: 1 },
+      { slug: 'oversized-heavyweight-hoodie', size: 'M', color: 'Bone', qty: 1, unitPriceKes: 1 },
       { slug: 'relaxed-linen-shirt', size: 'XXL', color: 'Ink', qty: 2 },
     ],
     getProduct,
   );
 
   assert.deepEqual(errors, []);
-  assert.equal(lines[0].unitPriceNgn, 34500);
-  assert.equal(lines[1].lineTotalNgn, 49000);
+  assert.equal(lines[0].unitPriceKes, 5250);
+  assert.equal(lines[1].lineTotalKes, 8000);
   assert.equal(lines[1].supplierCostUsd, 6.8);
 });
 
@@ -141,24 +143,24 @@ test('buildOrder snapshots totals, margins and history', () => {
       size: 'M',
       color: 'White',
       qty: 2,
-      unitPriceNgn: 16500,
-      lineTotalNgn: 33000,
+      unitPriceKes: 2800,
+      lineTotalKes: 5600,
       supplierCostUsd: 4.3,
     },
   ];
   const order = buildOrder({
-    customer: { fullName: 'Adaeze Okafor', email: 'a@example.com', phone: '+2348031234567' },
+    customer: { fullName: 'Adaeze Okafor', email: 'a@example.com', phone: '+254712345678' },
     delivery: goodDelivery,
     lines,
     now: new Date('2026-12-02T10:00:00Z'),
   });
 
   assert.equal(order.status, 'pending_payment');
-  assert.equal(order.totals.subtotalNgn, 33000);
-  assert.equal(order.totals.shippingNgn, 3500);
-  assert.equal(order.totals.totalNgn, 36500);
-  assert.equal(order.sourcing.revenueNgn, 33000);
-  assert.ok(order.sourcing.grossMarginNgn > 0);
+  assert.equal(order.totals.subtotalKes, 5600);
+  assert.equal(order.totals.shippingKes, 300);
+  assert.equal(order.totals.totalKes, 5900);
+  assert.equal(order.sourcing.revenueKes, 5600);
+  assert.ok(order.sourcing.grossMarginKes > 0);
   assert.deepEqual(order.history, [
     { status: 'pending_payment', at: '2026-12-02T10:00:00.000Z' },
   ]);
@@ -169,10 +171,10 @@ test('pickup orders carry no shipping fee', () => {
   const order = buildOrder({
     customer: goodCustomer,
     delivery: { ...goodDelivery, method: 'pickup' },
-    lines: [{ unitPriceNgn: 20000, qty: 1, supplierCostUsd: 5 }],
+    lines: [{ unitPriceKes: 20000, qty: 1, supplierCostUsd: 5 }],
   });
-  assert.equal(order.totals.shippingNgn, 0);
-  assert.equal(order.totals.totalNgn, 20000);
+  assert.equal(order.totals.shippingKes, 0);
+  assert.equal(order.totals.totalKes, 20000);
 });
 
 test('orders persist to disk, can be read back and moved through statuses', async () => {
@@ -182,9 +184,9 @@ test('orders persist to disk, can be read back and moved through statuses', asyn
 
   try {
     const order = buildOrder({
-      customer: { fullName: 'Adaeze Okafor', email: 'a@example.com', phone: '+2348031234567' },
+      customer: { fullName: 'Adaeze Okafor', email: 'a@example.com', phone: '+254712345678' },
       delivery: goodDelivery,
-      lines: [{ slug: 'heavyweight-cotton-tee', unitPriceNgn: 16500, qty: 1, supplierCostUsd: 4.3 }],
+      lines: [{ slug: 'heavyweight-cotton-tee', unitPriceKes: 2800, qty: 1, supplierCostUsd: 4.3 }],
     });
 
     const saved = await saveOrder(order);
@@ -208,8 +210,8 @@ test('orders persist to disk, can be read back and moved through statuses', asyn
     const summary = summariseOrders(await listOrders());
     assert.equal(summary.orderCount, 1);
     assert.equal(summary.units, 1);
-    assert.ok(summary.revenueNgn > 0);
-    assert.ok(summary.grossMarginNgn > 0);
+    assert.ok(summary.revenueKes > 0);
+    assert.ok(summary.grossMarginKes > 0);
   } finally {
     if (previous === undefined) delete process.env.DATA_DIR;
     else process.env.DATA_DIR = previous;
@@ -225,9 +227,9 @@ test('concurrent saves do not lose orders', async () => {
   try {
     const make = (n) =>
       buildOrder({
-        customer: { fullName: `Buyer ${n}`, email: `b${n}@example.com`, phone: '+2348031234567' },
+        customer: { fullName: `Buyer ${n}`, email: `b${n}@example.com`, phone: '+254712345678' },
         delivery: goodDelivery,
-        lines: [{ unitPriceNgn: 16500, qty: 1, supplierCostUsd: 4.3 }],
+        lines: [{ unitPriceKes: 2800, qty: 1, supplierCostUsd: 4.3 }],
       });
 
     await Promise.all([make(1), make(2), make(3), make(4), make(5)].map((order) => saveOrder(order)));

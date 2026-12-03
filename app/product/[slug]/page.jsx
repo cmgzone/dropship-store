@@ -5,7 +5,7 @@ import AddToCart from '@/components/AddToCart';
 import ProductArt from '@/components/ProductArt';
 import ProductCard from '@/components/ProductCard';
 import { allProducts, getProduct, productUrl, relatedProducts } from '@/lib/catalog';
-import { formatNgn } from '@/lib/format';
+import { formatKes } from '@/lib/format';
 import { productEconomics } from '@/lib/pricing';
 import { SITE } from '@/lib/site';
 
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }) {
   if (!product) return { title: 'Product not found' };
 
   return {
-    title: `${product.name} — ${formatNgn(product.priceNgn)}`,
-    description: `${product.tagline} ${product.fabric}. Delivered across Nigeria in ${SITE.deliveryWindow}. Bank transfer checkout.`,
+    title: `${product.name} — ${formatKes(product.priceKes)}`,
+    description: `${product.tagline} ${product.fabric}. Delivered across Kenya in ${SITE.deliveryWindow}. M-Pesa checkout.`,
     alternates: { canonical: productUrl(product) },
     openGraph: {
       type: 'website',
@@ -52,8 +52,8 @@ export default async function ProductPage({ params }) {
     offers: {
       '@type': 'Offer',
       url: `${SITE.url}${productUrl(product)}`,
-      priceCurrency: 'NGN',
-      price: product.priceNgn,
+      priceCurrency: 'KES',
+      price: product.priceKes,
       priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
@@ -92,9 +92,9 @@ export default async function ProductPage({ params }) {
           <p className="pdp-tagline">{product.tagline}</p>
 
           <div className="pdp-price">
-            <span>{formatNgn(product.priceNgn)}</span>
-            {product.compareAtNgn > product.priceNgn ? (
-              <s className="price-compare">{formatNgn(product.compareAtNgn)}</s>
+            <span>{formatKes(product.priceKes)}</span>
+            {product.compareAtKes > product.priceKes ? (
+              <s className="price-compare">{formatKes(product.compareAtKes)}</s>
             ) : null}
           </div>
 
@@ -139,7 +139,7 @@ export default async function ProductPage({ params }) {
               <div className="detail-body">
                 <p>
                   We deliver nationwide in {SITE.deliveryWindow}, or you can pick up free in{' '}
-                  {SITE.city}. Lagos delivery is free on orders over ₦75,000, otherwise ₦3,500.
+                  {SITE.city}. Mombasa delivery is free on orders over KSh 6,000, otherwise KSh 300.
                   Unworn items can be exchanged for another size within 7 days of delivery.
                 </p>
                 <p style={{ marginTop: 8 }}>
@@ -154,7 +154,7 @@ export default async function ProductPage({ params }) {
             <strong>Sourcing note.</strong> This piece is made by an Alibaba-verified supplier
             ({product.supplier.platform}, MOQ {product.supplier.moq} units,{' '}
             {product.supplier.leadTimeDays}-day production). Landed cost today is roughly{' '}
-            {formatNgn(economics.landedCostNgn)} per unit after freight, duty and our Lagos
+            {formatKes(economics.landedCostKes)} per unit after freight, duty and our Mombasa
             last-mile — that is the number behind the price above, not a made-up &quot;compare
             at&quot;.
           </div>

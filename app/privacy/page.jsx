@@ -28,7 +28,7 @@ export default function PrivacyPage() {
 
         <h2>What we do not collect</h2>
         <ul>
-          <li>Card numbers, CVVs or bank passwords. Payment is a manual bank transfer.</li>
+          <li>Card numbers, CVVs or banking passwords. Payment is by M-Pesa only.</li>
           <li>Precise location data or device fingerprints.</li>
           <li>Third-party advertising profiles.</li>
         </ul>

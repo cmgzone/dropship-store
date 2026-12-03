@@ -5,7 +5,7 @@ import { SITE } from '@/lib/site';
 export const metadata = {
   title: 'About Threadline',
   description:
-    'Why Threadline exists: heavyweight basics sourced directly from vetted Alibaba manufacturers, one honest markup, delivered across Nigeria.',
+    'Why Threadline exists: heavyweight basics sourced directly from vetted Alibaba manufacturers, one honest markup, delivered across Kenya.',
   alternates: { canonical: '/about' },
 };
 
@@ -15,14 +15,14 @@ export default function AboutPage() {
       <article className="prose">
         <h1>About Threadline</h1>
         <p>
-          Threadline is a Lagos clothing label for people who are tired of paying designer prices for
+          Threadline is a Mombasa clothing label for people who are tired of paying designer prices for
           thin fabric. We buy heavyweight basics directly from manufacturers we have vetted, ship
           them into our studio in {SITE.city}, and sell them at one honest markup.
         </p>
 
         <h2>Why we started</h2>
         <p>
-          Walk into a mall in Lagos and a plain 220gsm tee costs as much as a pair of shoes. Order
+          Walk into a mall in Mombasa and a plain 220gsm tee costs as much as a pair of shoes. Order
           the same tee from a factory and it lands for a fraction of that — but only if you know how
           to handle suppliers, freight, duty and the last mile. That friction is the whole product.
           We absorb it and charge for it openly.
@@ -36,10 +36,10 @@ export default function AboutPage() {
           <li>The factory cost in USD.</li>
           <li>The exchange rate we are actually buying at.</li>
           <li>Freight, duty and clearing, as a percentage buffer.</li>
-          <li>The Lagos last-mile cost to your door.</li>
+          <li>The Mombasa last-mile cost to your door.</li>
         </ul>
         <p>
-          Add a fixed markup, round to the nearest ₦500, and that is the price. No invented
+          Add a fixed markup, round to the nearest KSh 50, and that is the price. No invented
           &quot;compare at&quot; numbers — if you see a crossed-out price, it is a price we genuinely
           charged before.
         </p>

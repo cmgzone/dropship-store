@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { formatDate, formatNgn } from '@/lib/format';
+import { formatDate, formatKes } from '@/lib/format';
 import { STATUS_LABELS, getOrderByNumber } from '@/lib/orders';
+import MpesaInstructions from '@/components/MpesaInstructions';
 import { SITE, whatsappLink } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -19,7 +20,7 @@ export default async function OrderPage({ params }) {
 
   const status = STATUS_LABELS[order.status] ?? order.status;
   const awaiting = order.status === 'pending_payment';
-  const whatsappMessage = `Hi Threadline, I just placed order ${order.number}. Here is my transfer receipt.`;
+  const whatsappMessage = `Hi Threadline, I just placed order ${order.number}. Here is my M-Pesa confirmation.`;
 
   return (
     <div className="wrap">
@@ -43,23 +44,10 @@ export default async function OrderPage({ params }) {
         <div className="confirm-panel">
           {awaiting ? (
             <div>
-              <h2>Transfer {formatNgn(order.totals.totalNgn)}</h2>
-              <div className="bank-box">
-                <dl>
-                  <dt>Amount</dt>
-                  <dd className="mono">{formatNgn(order.totals.totalNgn)}</dd>
-                  <dt>Account name</dt>
-                  <dd>{SITE.bank.accountName}</dd>
-                  <dt>Bank</dt>
-                  <dd>{SITE.bank.bankName}</dd>
-                  <dt>Account number</dt>
-                  <dd className="mono">{SITE.bank.accountNumber}</dd>
-                  <dt>Transfer reference</dt>
-                  <dd className="mono">{order.number}</dd>
-                </dl>
-              </div>
+              <h2>Pay by M-Pesa: {formatKes(order.totals.totalKes)}</h2>
+              <MpesaInstructions reference={order.number} />
               <p className="summary-note">
-                Use the order number as your narration. It is the only way we can tie a transfer
+                Use the order number as your M-Pesa reference. It is the only way we can tie a payment
                 back to you without asking questions.
               </p>
               <p>
@@ -104,22 +92,22 @@ export default async function OrderPage({ params }) {
                     {item.size} · {item.color}
                   </span>
                 </span>
-                <span>{formatNgn(item.lineTotalNgn)}</span>
+                <span>{formatKes(item.lineTotalKes)}</span>
               </div>
             ))}
             <div className="receipt-line">
               <span>Subtotal</span>
-              <span>{formatNgn(order.totals.subtotalNgn)}</span>
+              <span>{formatKes(order.totals.subtotalKes)}</span>
             </div>
             <div className="receipt-line">
               <span>{order.totals.shippingLabel}</span>
               <span>
-                {order.totals.shippingNgn === 0 ? 'Free' : formatNgn(order.totals.shippingNgn)}
+                {order.totals.shippingKes === 0 ? 'Free' : formatKes(order.totals.shippingKes)}
               </span>
             </div>
             <div className="receipt-line receipt-total">
               <span>Total</span>
-              <span>{formatNgn(order.totals.totalNgn)}</span>
+              <span>{formatKes(order.totals.totalKes)}</span>
             </div>
           </div>
 
@@ -148,7 +136,7 @@ export default async function OrderPage({ params }) {
         <div className="next-steps">
           <h2>What happens next</h2>
           <ol>
-            <li>You transfer {formatNgn(order.totals.totalNgn)} with the order number as narration.</li>
+            <li>You pay {formatKes(order.totals.totalKes)} by M-Pesa, using the order number as the reference.</li>
             <li>We confirm the payment and move the order to sourcing — usually within one working day.</li>
             <li>Your pieces are cut and shipped, then delivered or ready for pickup in {SITE.deliveryWindow}.</li>
           </ol>

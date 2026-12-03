@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { formatDate, formatNgn } from '@/lib/format';
+import { formatDate, formatKes } from '@/lib/format';
 import { STATUS_LABELS, getOrderByNumber } from '@/lib/orders';
 import { SITE, whatsappLink } from '@/lib/site';
 
@@ -70,7 +70,7 @@ export default async function TrackPage({ searchParams }) {
               <span className={`pill pill-${order.status}`}>{status}</span>
             </p>
             <p className="small muted">
-              Placed {formatDate(order.createdAt)} · {formatNgn(order.totals.totalNgn)} ·{' '}
+              Placed {formatDate(order.createdAt)} · {formatKes(order.totals.totalKes)} ·{' '}
               {order.totals.itemCount} item{order.totals.itemCount === 1 ? '' : 's'}
             </p>
           </div>
@@ -95,14 +95,14 @@ export default async function TrackPage({ searchParams }) {
                   <span>
                     {item.qty} × {item.name} · {item.size} · {item.color}
                   </span>
-                  <span>{formatNgn(item.lineTotalNgn)}</span>
+                  <span>{formatKes(item.lineTotalKes)}</span>
                 </div>
               ))}
             </div>
 
             <p className="summary-note">
               {order.status === 'pending_payment'
-                ? `Transfer ${formatNgn(order.totals.totalNgn)} to ${SITE.bank.bankName} ${SITE.bank.accountNumber} using the order number as narration.`
+                ? `Pay ${formatKes(order.totals.totalKes)} by M-Pesa using the order number as the account reference.`
                 : `Questions about this order? Quote ${order.number} on WhatsApp or email ${SITE.email}.`}
             </p>
           </div>

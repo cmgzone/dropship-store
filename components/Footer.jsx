@@ -21,7 +21,7 @@ export default function Footer() {
               Threadline
             </Link>
             <p>
-              A Lagos clothing label working directly with heavyweight fabric mills on Alibaba. No
+              A Mombasa clothing label working directly with heavyweight fabric mills on Alibaba. No
               middlemen, no fake markdowns — just honest garments at factory-adjacent prices.
             </p>
           </div>
@@ -81,7 +81,7 @@ export default function Footer() {
           <span>
             © {currentYear()} {SITE.legalName}. {SITE.city}.
           </span>
-          <span>Bank transfer only · Prices in naira · Items ship from our Lagos studio</span>
+          <span>M-Pesa only · Prices in shillings · Items ship from our Mombasa studio</span>
         </div>
       </div>
     </footer>

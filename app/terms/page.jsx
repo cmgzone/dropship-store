@@ -3,7 +3,7 @@ import { SITE } from '@/lib/site';
 export const metadata = {
   title: 'Terms of sale',
   description:
-    'The terms that apply when you buy from Threadline: pricing, payment by bank transfer, delivery windows, exchanges and liability.',
+    'The terms that apply when you buy from Threadline: pricing, payment by M-Pesa, delivery windows, exchanges and liability.',
   alternates: { canonical: '/terms' },
 };
 
@@ -19,15 +19,15 @@ export default function TermsPage() {
 
         <h2>1. Who you are buying from</h2>
         <p>
-          {SITE.legalName}, {SITE.city}, Nigeria. Reach us at{' '}
+          {SITE.legalName}, {SITE.city}, Kenya. Reach us at{' '}
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </p>
 
         <h2>2. Prices</h2>
         <ul>
-          <li>All prices are in Nigerian naira and include our margin, not VAT.</li>
+          <li>All prices are in Kenyan shillings and include our margin, not VAT.</li>
           <li>
-            Delivery is added at checkout: ₦3,500 nationwide, free in Lagos on orders of ₦75,000 and
+            Delivery is added at checkout: KSh 300 nationwide, free in Mombasa on orders of KSh 6,000 and
             above, free for studio pickup.
           </li>
           <li>
@@ -38,8 +38,8 @@ export default function TermsPage() {
 
         <h2>3. Payment</h2>
         <p>
-          Payment is by bank transfer to the account shown at checkout and on your confirmation page.
-          Use your order number as the narration. An order stays in <em>pending payment</em> until
+          Payment is by M-Pesa to the account shown at checkout and on your confirmation page.
+          Use your order number as the M-Pesa reference. An order stays in <em>pending payment</em> until
           the transfer clears; we may release stock if it is unpaid after 72 hours.
         </p>
 
@@ -64,7 +64,7 @@ export default function TermsPage() {
 
         <h2>7. Sizing</h2>
         <p>
-          Measurements are listed per product. Sizes run true to Nigerian retail sizing unless the
+          Measurements are listed per product. Sizes run true to Kenyan retail sizing unless the
           product says otherwise. Ask us before ordering if you are between sizes.
         </p>
 

@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 
 import { logout, setOrderStatus } from '@/app/admin/actions';
 import { ADMIN_COOKIE, isAdminConfigured, verifySessionValue } from '@/lib/admin';
-import { formatDate, formatNgn, formatPercent } from '@/lib/format';
+import { formatDate, formatKes, formatPercent } from '@/lib/format';
 import { ORDER_STATUSES, STATUS_LABELS, listOrders, summariseOrders } from '@/lib/orders';
 
 export const dynamic = 'force-dynamic';
@@ -69,16 +69,16 @@ export default async function AdminPage({ searchParams }) {
       <div className="stat-grid">
         <div className="stat">
           <span className="stat-label">Revenue booked</span>
-          <span className="stat-value">{formatNgn(stats.revenueNgn)}</span>
+          <span className="stat-value">{formatKes(stats.revenueKes)}</span>
         </div>
         <div className="stat">
           <span className="stat-label">Sourcing cost</span>
-          <span className="stat-value">{formatNgn(stats.sourcingCostNgn)}</span>
+          <span className="stat-value">{formatKes(stats.sourcingCostKes)}</span>
         </div>
         <div className="stat">
           <span className="stat-label">Gross margin</span>
           <span className="stat-value">
-            {formatNgn(stats.grossMarginNgn)} · {formatPercent(stats.grossMarginPct)}
+            {formatKes(stats.grossMarginKes)} · {formatPercent(stats.grossMarginPct)}
           </span>
         </div>
         <div className="stat">
@@ -119,7 +119,7 @@ export default async function AdminPage({ searchParams }) {
                     <br />
                     <span className="small muted">
                       {order.delivery.method === 'pickup'
-                        ? 'Pickup · Lekki'
+                        ? 'Pickup · Nyali'
                         : `${order.delivery.city}, ${order.delivery.state}`}
                     </span>
                   </td>
@@ -130,7 +130,7 @@ export default async function AdminPage({ searchParams }) {
                     <span className="muted">{order.customer.phone}</span>
                   </td>
                   <td className="num">{order.totals.itemCount}</td>
-                  <td className="num">{formatNgn(order.totals.totalNgn)}</td>
+                  <td className="num">{formatKes(order.totals.totalKes)}</td>
                   <td>
                     <span className={`pill pill-${order.status}`}>
                       {STATUS_LABELS[order.status] ?? order.status}

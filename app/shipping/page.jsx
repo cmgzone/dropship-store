@@ -5,7 +5,7 @@ import { SITE, whatsappLink } from '@/lib/site';
 export const metadata = {
   title: 'Shipping & delivery',
   description:
-    'How Threadline ships across Nigeria: timelines, delivery fees, free Lagos delivery over ₦75,000, and studio pickup in Lekki.',
+    'How Threadline ships across Kenya: timelines, delivery fees, free Mombasa delivery over KSh 6,000, and studio pickup in Nyali.',
   alternates: { canonical: '/shipping' },
 };
 
@@ -16,16 +16,16 @@ export default function ShippingPage() {
         <h1>Shipping &amp; delivery</h1>
         <p>
           Everything on Threadline is made to order and shipped from our supplier&apos;s factory to
-          our Lagos studio, then to you. That is why we quote a window instead of a next-day promise
+          our Mombasa studio, then to you. That is why we quote a window instead of a next-day promise
           — and why the price is what it is.
         </p>
 
         <h2>How long it takes</h2>
         <ul>
           <li>Production at source: 5–10 working days.</li>
-          <li>Freight and customs clearance into Lagos: 4–7 working days.</li>
+          <li>Freight and customs clearance into Mombasa: 4–7 working days.</li>
           <li>
-            Last mile inside Lagos: 1–2 working days. Other states: 2–4 working days by courier.
+            Last mile inside Mombasa: 1–2 working days. Other states: 2–4 working days by courier.
           </li>
         </ul>
         <p>
@@ -44,13 +44,13 @@ export default function ShippingPage() {
           </thead>
           <tbody>
             <tr>
-              <td>Lagos delivery</td>
-              <td>₦3,500</td>
-              <td>Free on orders of ₦75,000 and above.</td>
+              <td>Mombasa delivery</td>
+              <td>KSh 300</td>
+              <td>Free on orders of KSh 6,000 and above.</td>
             </tr>
             <tr>
-              <td>Outside Lagos</td>
-              <td>₦3,500</td>
+              <td>Outside Mombasa</td>
+              <td>KSh 300</td>
               <td>Courier to your city; we add a surcharge only for remote areas and tell you first.</td>
             </tr>
             <tr>

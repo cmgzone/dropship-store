@@ -27,7 +27,7 @@ export default function ReturnsPage() {
             Send it back to our studio in {SITE.city}, or drop it off at pickup if that is easier.
           </li>
           <li>
-            Exchange shipping inside Lagos is on us. Outside Lagos, you cover the return leg and we
+            Exchange shipping inside Mombasa is on us. Outside Mombasa, you cover the return leg and we
             cover the new delivery.
           </li>
         </ul>

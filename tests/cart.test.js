@@ -75,8 +75,8 @@ test('pricedLines uses catalogue prices and drops unavailable variants', () => {
   );
 
   assert.equal(lines.length, 1);
-  assert.equal(lines[0].unitPriceNgn, 34500);
-  assert.equal(lines[0].lineTotalNgn, 69000);
+  assert.equal(lines[0].unitPriceKes, 5250);
+  assert.equal(lines[0].lineTotalKes, 10500);
   assert.equal(dropped.length, 2);
   assert.deepEqual(
     dropped.map((item) => item.reason),
@@ -86,8 +86,8 @@ test('pricedLines uses catalogue prices and drops unavailable variants', () => {
 
 test('a tampered browser price is ignored', () => {
   const { lines } = pricedLines(
-    [{ slug: 'heavyweight-cotton-tee', size: 'M', color: 'White', qty: 1, unitPriceNgn: 1 }],
+    [{ slug: 'heavyweight-cotton-tee', size: 'M', color: 'White', qty: 1, unitPriceKes: 1 }],
     getProduct,
   );
-  assert.equal(lines[0].unitPriceNgn, 16500);
+  assert.equal(lines[0].unitPriceKes, 2800);
 });

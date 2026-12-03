@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 
 import { MAX_QTY_PER_LINE, cartKey, pricedLines } from '@/lib/cart';
 import { getProduct } from '@/lib/catalog';
-import { formatNgn } from '@/lib/format';
+import { formatKes } from '@/lib/format';
 import { basketTotals } from '@/lib/pricing';
 
 import { useCart } from './CartProvider';
@@ -60,7 +60,7 @@ export default function CartView() {
                     <Link href={`/product/${line.slug}`}>{line.name}</Link>
                   </h2>
                   <p className="line-meta">
-                    Size {line.size} · {line.color} · {formatNgn(line.unitPriceNgn)} each
+                    Size {line.size} · {line.color} · {formatKes(line.unitPriceKes)} each
                   </p>
                   <div className="line-controls">
                     <div className="qty" role="group" aria-label={`Quantity for ${line.name}`}>
@@ -87,7 +87,7 @@ export default function CartView() {
                     </button>
                   </div>
                 </div>
-                <span className="line-total">{formatNgn(line.lineTotalNgn)}</span>
+                <span className="line-total">{formatKes(line.lineTotalKes)}</span>
               </article>
             );
           })}
@@ -104,30 +104,30 @@ export default function CartView() {
           <span>
             Subtotal · {totals.itemCount} item{totals.itemCount === 1 ? '' : 's'}
           </span>
-          <span>{formatNgn(totals.subtotalNgn)}</span>
+          <span>{formatKes(totals.subtotalKes)}</span>
         </div>
         <div className="summary-row">
           <span>{totals.shippingLabel}</span>
-          <span>{totals.shippingNgn === 0 ? 'Free' : formatNgn(totals.shippingNgn)}</span>
+          <span>{totals.shippingKes === 0 ? 'Free' : formatKes(totals.shippingKes)}</span>
         </div>
         <div className="summary-total">
           <span>Total</span>
-          <span>{formatNgn(totals.totalNgn)}</span>
+          <span>{formatKes(totals.totalKes)}</span>
         </div>
 
-        {totals.freeShippingGapNgn > 0 ? (
+        {totals.freeShippingGapKes > 0 ? (
           <p className="gap-note">
-            Add {formatNgn(totals.freeShippingGapNgn)} more to unlock free Lagos delivery.
+            Add {formatKes(totals.freeShippingGapKes)} more to unlock free Mombasa delivery.
           </p>
         ) : (
-          <p className="gap-note">Free Lagos delivery unlocked.</p>
+          <p className="gap-note">Free Mombasa delivery unlocked.</p>
         )}
 
         <Link href="/checkout" className="btn btn-accent btn-block">
           Checkout
         </Link>
         <p className="summary-note">
-          You pay by bank transfer — we show the account details and an order number on the next
+          You pay by M-Pesa — we show the account details and an order number on the next
           screen. No card details are ever collected here.
         </p>
         <p className="summary-note">

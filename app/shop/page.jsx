@@ -6,7 +6,7 @@ import { allSizes, categories, filterProducts } from '@/lib/catalog';
 export const metadata = {
   title: 'Shop all',
   description:
-    'Browse every Threadline piece — heavyweight hoodies, cotton tees, washed linen, denim and knit sets. Naira prices, nationwide delivery in 10–18 days.',
+    'Browse every Threadline piece — heavyweight hoodies, cotton tees, washed linen, denim and knit sets. Shillings prices, nationwide delivery in 10–18 days.',
   alternates: { canonical: '/shop' },
 };
 
@@ -49,8 +49,8 @@ export default async function ShopPage({ searchParams }) {
           {current.category ? current.category : 'Everything we make'}
         </h1>
         <p className="page-lede">
-          Twelve pieces, made to be worn hard. Every price already includes our Lagos last-mile
-          delivery — nothing is added at checkout except shipping outside Lagos.
+          Twelve pieces, made to be worn hard. Every price already includes our Mombasa last-mile
+          delivery — nothing is added at checkout except shipping outside Mombasa.
         </p>
       </header>
 
@@ -124,7 +124,7 @@ export default async function ShopPage({ searchParams }) {
           {results.length} {results.length === 1 ? 'piece' : 'pieces'}
           {current.search ? ` matching “${current.search}”` : ''}
         </span>
-        <span>Free Lagos delivery over ₦75,000</span>
+        <span>Free Mombasa delivery over KSh 6,000</span>
       </div>
 
       {results.length === 0 ? (
