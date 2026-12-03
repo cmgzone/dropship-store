@@ -1,8 +1,9 @@
-.next
-node_modules
+node_modules/
+.next/
+out/
+.env
 .env.local
-.hermes
-cache
-
-# agent metadata
-.hermes/
+data/orders.json
+data/*.tmp
+.DS_Store
+*.log
