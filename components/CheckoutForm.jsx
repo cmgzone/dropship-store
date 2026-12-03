@@ -139,7 +139,7 @@ export default function CheckoutForm() {
               />
             </Field>
 
-            <Field id="phone" label="Phone number" error={errors.phone} hint="0803 123 4567">
+            <Field id="phone" label="Phone number" error={errors.phone} hint="0712 345 678">
               <input
                 id="phone"
                 name="phone"
@@ -224,10 +224,11 @@ export default function CheckoutForm() {
                 />
               </Field>
 
-              <Field id="state" label="State" error={errors.state}>
+              <Field id="state" label="County" error={errors.state}>
                 <select
                   id="state"
                   name="state"
+                  aria-label="County"
                   className="select"
                   value={form.state}
                   onChange={update('state')}
@@ -314,7 +315,7 @@ export default function CheckoutForm() {
           {pending ? 'Placing order…' : 'Place order'}
         </button>
         <p className="summary-note">
-          Placing an order reserves nothing yet — we confirm stock, then you transfer. Prices are
+          Placing an order reserves nothing yet — we confirm stock, then you pay by M-Pesa. Prices are
           re-checked on our side before the order is saved.
         </p>
         <p className="summary-note">
