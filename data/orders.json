@@ -1,0 +1,63 @@
+{
+  "orders": [
+    {
+      "number": "THR-261202-RNW7B",
+      "createdAt": "2026-12-02T21:02:26.803Z",
+      "status": "pending_payment",
+      "customer": {
+        "fullName": "Ada Obi",
+        "email": "ada@example.com",
+        "phone": "+2348031234567"
+      },
+      "delivery": {
+        "method": "delivery",
+        "address": "14 Ozumba Mbadiwe Avenue",
+        "city": "Victoria Island",
+        "state": "Lagos",
+        "notes": "Call on arrival"
+      },
+      "items": [
+        {
+          "slug": "relaxed-linen-shirt",
+          "name": "Relaxed Linen Shirt",
+          "size": "M",
+          "color": "Sand",
+          "qty": 2,
+          "unitPriceNgn": 24500,
+          "lineTotalNgn": 49000,
+          "supplierCostUsd": 6.8
+        },
+        {
+          "slug": "baggy-cargo-pants",
+          "name": "Baggy Cargo Pants",
+          "size": "32",
+          "color": "Olive",
+          "qty": 1,
+          "unitPriceNgn": 29900,
+          "lineTotalNgn": 29900,
+          "supplierCostUsd": 8.2
+        }
+      ],
+      "totals": {
+        "itemCount": 3,
+        "subtotalNgn": 78900,
+        "shippingNgn": 0,
+        "shippingLabel": "Nationwide delivery (free)",
+        "totalNgn": 78900,
+        "freeShippingGapNgn": 0
+      },
+      "sourcing": {
+        "estimatedCostNgn": 52880,
+        "revenueNgn": 78900,
+        "grossMarginNgn": 26020,
+        "grossMarginPct": 32.97845373891001
+      },
+      "history": [
+        {
+          "status": "pending_payment",
+          "at": "2026-12-02T21:02:26.803Z"
+        }
+      ]
+    }
+  ]
+}
