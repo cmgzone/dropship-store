@@ -28,7 +28,7 @@ export default async function OrderPage({ params }) {
         <div className="confirm-head">
           <span className="eyebrow">{awaiting ? 'One step left' : 'Order received'}</span>
           <h1 className="page-title">
-            {awaiting ? 'Thanks — now send the transfer' : 'You are all set'}
+            {awaiting ? 'Thanks — now pay by M-Pesa' : 'You are all set'}
           </h1>
           <p className="page-lede">
             Order <span className="order-ref mono">{order.number}</span> was placed{' '}
@@ -57,7 +57,7 @@ export default async function OrderPage({ params }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Send proof on WhatsApp
+                  Send M-Pesa confirmation on WhatsApp
                 </a>
               </p>
             </div>
@@ -118,7 +118,9 @@ export default async function OrderPage({ params }) {
                 <>Studio pickup — {SITE.city}</>
               ) : (
                 <>
-                  {order.delivery.address}, {order.delivery.city}, {order.delivery.state}
+                  {[order.delivery.address, order.delivery.city, order.delivery.state]
+                    .filter((part, index, all) => part && all.indexOf(part) === index)
+                    .join(', ')}
                 </>
               )}
               {order.delivery.notes ? (
